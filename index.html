@@ -1,46 +1,92 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
-        <title>Password Generator</title>
-        <link rel="stylesheet" href="style.css">
-    </head>
-    <body>
-        <div id="password-generator">
-            <div id="password"> 
-                <input type="text" id="result" value="password" readonly/> 
-                <button id="copy-button">COPY</button> 
-            </div> 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Security Dashboard | Password Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-blobs"></div>
+    
+    <main class="dashboard-container">
+        <header class="dashboard-header">
+            <h1>SECURITY DASHBOARD</h1>
+            <p class="subtitle">Generate Cryptographically Strong Passwords</p>
+        </header>
 
-            <label for="password-length">Password Length:</label>
-            <input type="range" min="8" max="32" value="8" name="password-length"
-            id="password-length" oninput="this.nextElementSibling.value = this.value">
-            <output>8</output>
-
-            <div id="options"> 
-                <label> 
-                    <input type="checkbox" id="lowercase-option" /> 
-                    <span>Lower (a-z)</span> 
-                </label> 
-
-                <label> 
-                    <input type="checkbox" id="uppercase-option" /> 
-                    <span>Upper (A-Z)</span> 
-                </label> 
-
-                <label> 
-                    <input type="checkbox" id="number-option" /> 
-                    <span>Number (0-9)</span> 
-                </label> 
-
-                <label> 
-                    <input type="checkbox" id="special-option" /> 
-                    <span>Symbol (!@$#%)</span> 
-                </label> 
+        <section class="display-section">
+            <div class="password-display" id="password-display">
+                <span id="result" class="password-text">CLICK GENERATE</span>
+                <button id="copy-button" class="icon-button" title="Copy to Clipboard">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                </button>
             </div>
-            <button id="generate-button">GENERATE</button>
-        </div>
-        <script src="password_generator.js"></script>
-    </body>
+            
+            <div class="strength-meter-container">
+                <div class="strength-bar-wrapper">
+                    <div id="strength-bar" class="strength-bar"></div>
+                </div>
+                <div class="strength-info">
+                    <span id="strength-label">Strength: ---</span>
+                    <span id="crack-time">Crack Time: ---</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="controls-section">
+            <div class="control-group">
+                <div class="control-header">
+                    <label for="password-length">PASSWORD LENGTH</label>
+                    <span id="length-value" class="value-badge">16</span>
+                </div>
+                <input type="range" min="8" max="64" value="16" id="password-length" class="cyber-slider">
+            </div>
+
+            <div class="options-grid">
+                <div class="option-item">
+                    <span>Uppercase (A-Z)</span>
+                    <label class="switch">
+                        <input type="checkbox" id="uppercase-option" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <div class="option-item">
+                    <span>Lowercase (a-z)</span>
+                    <label class="switch">
+                        <input type="checkbox" id="lowercase-option" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <div class="option-item">
+                    <span>Numbers (0-9)</span>
+                    <label class="switch">
+                        <input type="checkbox" id="number-option" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <div class="option-item">
+                    <span>Special (!@#$%^*)</span>
+                    <label class="switch">
+                        <input type="checkbox" id="special-option" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </div>
+
+            <button id="generate-button" class="generate-btn">
+                <span class="btn-text">INITIALIZE GENERATION</span>
+                <div class="btn-glow"></div>
+            </button>
+        </section>
+    </main>
+
+    <div id="toast" class="toast">Password Copied!</div>
+
+    <script src="password_generator.js"></script>
+</body>
 </html>
